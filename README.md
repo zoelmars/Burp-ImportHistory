@@ -62,4 +62,4 @@ Hasilnya `history-importer.jar`. Jar montoya-api udah dibundel di `libs/`, jadi 
 
 ## Disclaimer
 
-Cuma gunain di sistem yang lu punya izin buat dites. Dan jaga file XML hasil export-nya — isinya raw request utuh, bisa jadi ada token session di dalamnya.
+Gunakan hanya di sistem yang punya izin untuk dites. Dan jaga file XML hasil export dengan baik — isinya raw request utuh, bisa jadi ada token session di dalamnya.
