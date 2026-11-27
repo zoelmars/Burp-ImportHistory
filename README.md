@@ -1,29 +1,29 @@
 # Burp History Importer
 
-A Burp Suite extension that brings persistent HTTP history to **Burp Suite Community Edition**.
+Ekstensi Burp Suite buat bikin HTTP history kamu **persisten di Burp Community Edition**.
 
-Burp Community only supports *temporary projects* — close Burp and your history is gone. This extension lets you export your history at the end of a session (using Burp's native **Save items → XML**), and re-import it in the next session into a familiar HTTP-history-like table.
+Masalahnya gini: Burp Community cuma support *temporary project* — Burp ditutup, history hilang semua. Ekstensi ini nutup gap-nya: **export hari ini → import besok**, semua history nyatu jadi satu tabel yang sama persis kaya HTTP history bawaan Burp.
 
-## Why
+## Kenapa ekstensi ini ada
 
-- Community Edition cannot save/open project files (`.burp`)
-- Exporting items gives you static XML files that Burp itself cannot "reopen" as a session
-- This extension closes that gap: **export today → import tomorrow**, with everything merged into one list
+- Burp Community gabisa save/buka project file (`.burp`) — itu fitur Pro
+- Export bawaan Burp cuma ngasih file XML statis, yang gabisa "dibuka balik" jadi sesi utuh
+- Ekstensi ini solusinya: import balik XML-nya ke tabel yang nyaman dibaca, tinggal klik kanan buat kirim ke Repeater/Intruder
 
-## Features
+## Fitur
 
-- **Import one or many XML files** — day 1 + day 2 + day 3 all merge into a single table
-- **HTTP history-style table**: `# | Time | Method | Host | Path | Status | Len | MIME | Source`
-- **Sorted by time** (each file is tagged with its XML `exportTime`; original order is preserved inside each file)
-- **Full request/response viewer** using Burp's native HTTP editors (syntax highlighting included)
-- **Editor layout switcher**: Tabs / Horizontal / Vertical (like HTTP history in Burp)
-- **Right-click actions**: Send to Repeater, Send to Intruder, Copy URL, Copy raw request
-- **Optional deduplication** — skip exact duplicate requests (SHA-256) across all imported files
+- **Import satu atau banyak file XML sekaligus** — day 1 + day 2 + day 3 langsung nyatu jadi satu tabel
+- **Tabel gaya HTTP history**: `# | Time | Method | Host | Path | Status | Len | MIME | Source`
+- **Urut by waktu** (tiap file ke-tag pakai `exportTime` dari XML-nya; urutan asli dalam file tetep dipertahankan)
+- **Viewer request/response lengkap** pakai HTTP editor bawaan Burp (ada syntax highlighting)
+- **Pilihan layout editor**: Tabs / Horizontal / Vertical (kaya layout HTTP history di Burp)
+- **Klik kanan**: Send to Repeater, Send to Intruder, Copy URL, Copy raw request
+- **Dedupe opsional** — request yang identik persis (SHA-256) otomatis disaring antar semua file yang diimport
 
-## Requirements
+## Kebutuhan
 
-- Burp Suite Community or Pro with the Montoya API (Burp 2023.1+)
-- JDK 17+ (build only)
+- Burp Suite Community atau Pro yang support Montoya API (Burp 2023.1+)
+- JDK 17+ (khusus buat build)
 
 ## Build
 
@@ -31,35 +31,35 @@ Burp Community only supports *temporary projects* — close Burp and your histor
 ./build.sh
 ```
 
-Produces `history-importer.jar`. The Montoya API jar is already bundled in `libs/`, no other dependencies needed.
+Hasilnya `history-importer.jar`. Jar montoya-api udah dibundel di `libs/`, jadi nggak perlu dependency lain.
 
 ## Install
 
 1. Burp → **Extensions** → **Add**
 2. Extension type: **Java**
-3. Select `history-importer.jar`
-4. A new **History Importer** tab appears
+3. Pilih `history-importer.jar`
+4. Muncul tab baru **History Importer**
 
-## Usage
+## Cara Pakai
 
-**End of session (export):**
+**Sebelum beres hunting (export):**
 
-1. In **HTTP history**, select all entries
-2. Right-click → **Save items** → save as XML (e.g. `day1.xml`)
+1. Di **HTTP history**, select semua entry
+2. Klik kanan → **Save items** → simpan sebagai XML (misal `day1.xml`)
 
-**Next session (import):**
+**Sesi berikutnya (import):**
 
-1. Load the extension (or keep it loaded)
-2. **History Importer** tab → **Import XML...** → select one or more XML files
-3. Browse the merged table, click an entry to view its request/response
-4. Right-click an entry → **Send to Repeater / Intruder**
+1. Load ekstensinya (atau biarkan tetap ke-load)
+2. Tab **History Importer** → **Import XML...** → pilih satu atau banyak file XML
+3. Browse tabel yang udah nyatu, klik entry buat liat request/response-nya
+4. Klik kanan entry → **Send to Repeater / Intruder**
 
-## Limitations
+## Limitasi
 
-- Burp's XML export has **no per-request timestamp**, so cross-file ordering uses each file's `exportTime` (within a file, the original order is kept)
-- Imported data lives only for the current session — re-import your XML files each time (by design, since this mirrors the export workflow)
-- Items cannot be injected back into the native Proxy history or Site map — the Burp API does not allow it, so this extension keeps its own parallel view instead
+- Export XML Burp **nggak nyimpen timestamp per-request**, jadi urutan antar file ngikutin `exportTime` masing-masing file (dalam satu file, urutan aslinya dipake)
+- Data yang diimport cuma hidup selama sesi — import ulang file XML-nya tiap sesi (memang by design, ngikutin workflow export tadi)
+- Item gabisa di-inject balik ke Proxy history / Site map asli Burp — API-nya emang nggak ngasih akses, jadi ekstensi ini punya tampilan paralel sendiri
 
 ## Disclaimer
 
-Only use against systems you are authorized to test. Keep your exported XML files safe — they contain raw requests, potentially including session tokens.
+Cuma gunain di sistem yang lu punya izin buat dites. Dan jaga file XML hasil export-nya — isinya raw request utuh, bisa jadi ada token session di dalamnya.
